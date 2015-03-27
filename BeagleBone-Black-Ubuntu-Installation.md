@@ -7,6 +7,7 @@ mkdir BeagleBone
 cd BeagleBone
 mkdir rootfs
 mkdir bootfs
+mkdir mnt
 
 wget https://rcn-ee.net/rootfs/2015-02-19/microsd/bone-ubuntu-14.04.2-console-armhf-2015-02-19-2gb.img.xz
 ```
@@ -59,8 +60,25 @@ sudo mount /dev/sdb1 boot/
 sudo mount /dev/sdb2 root/
 ```
 
+```
 unxz bone-ubuntu-14.04.2-console-armhf-2015-02-19-2gb.img.xz
+sudo kpartx -a bone-ubuntu-14.04.2-console-armhf-2015-02-19-2gb.img
+sudo mount -o ro /dev/mapper/loop0p1 mnt/
 
+sudo rsync --exclude boot/ -avz mnt/ root/
+sudo rsync -avz mnt/boot/ boot/
+sudo mkdir root/boot
+
+sudo umount /dev/sdb1
+sudo umount /dev/sdb2
+
+sudo dd if=mnt/opt/backup/uboot/MLO of=/dev/sdb count=1 seek=1 conv=notrunc bs=128k
+sudo dd if=mnt/opt/backup/uboot/u-boot.img of=/dev/sdb count=2 seek=1 conv=notrunc bs=384k
+
+sudo umount /dev/mapper/loop0p1
+sudo kpartx -d bone-ubuntu-14.04.2-console-armhf-2015-02-19-2gb.img
+
+```
 <a name='armhf'></a>[1] [BeagleBone Black microSD Card Installation](http://www.armhf.com/boards/beaglebone-black/bbb-sd-install/)
 
 <a name='dd_mount'></a>[2] [Mount sd-card image (created using dd)](http://askubuntu.com/questions/445979/mount-sd-card-image-created-using-dd)
