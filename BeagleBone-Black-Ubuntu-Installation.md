@@ -1,5 +1,6 @@
 ## BeagleBone Black Ubuntu Installation
 
+### Preparation
 ```
 cd ~
 mkdir BeagleBone
@@ -7,9 +8,10 @@ cd BeagleBone
 mkdir rootfs
 mkdir bootfs
 
-wget https://rcn-ee.net/rootfs/2015-02-19/ubuntu-14.04.2-console-armhf-2015-02-19.tar.xz
+wget https://rcn-ee.net/rootfs/2015-02-19/microsd/bone-ubuntu-14.04.2-console-armhf-2015-02-19-2gb.img.xz
 ```
 
+### Partitioning
 Suppose that your microSD device is seen in your host computer as _/dev/sdb_, so we will go to create two partitions in it:
 * the **BOOT** partition, '_/dev/sdb1_', a FAT16 partition, bootable, of about 60 MB;
 * the **ROOT** partition, '_/dev/sdb2_', a Linux Ext4 partition, as big as possible.
@@ -38,14 +40,27 @@ Units = mebibytes of 1048576 bytes, blocks of 1024 bytes, counting from 0
 ```
 Another way to create the partitions is to use the more friendly **fdisk** or **cfdisk**; see [1](#armhf).
 
-```
-sudo mkfs.vfat /dev/sdb1
-sudo mkfs.ext4 /dev/sdb2
-```
-
+Optionally, we can label the partitions:
 ```
 sudo dosfslabel /dev/sdb1 BOOT
 sudo e2label /dev/sdb2 ROOT
 ```
 
-<a id="armhf"></a> ArmHf: [BeagleBone Black microSD Card Installation](http://www.armhf.com/boards/beaglebone-black/bbb-sd-install/)
+Then, create the two filesystems:
+```
+sudo mkfs.vfat /dev/sdb1
+sudo mkfs.ext4 /dev/sdb2
+```
+
+### Filesystems population
+
+```
+sudo mount /dev/sdb1 boot/
+sudo mount /dev/sdb2 root/
+```
+
+unxz bone-ubuntu-14.04.2-console-armhf-2015-02-19-2gb.img.xz
+
+<a name='armhf'></a>[1] [BeagleBone Black microSD Card Installation](http://www.armhf.com/boards/beaglebone-black/bbb-sd-install/)
+
+<a name='dd_mount'></a>[2] [Mount sd-card image (created using dd)](http://askubuntu.com/questions/445979/mount-sd-card-image-created-using-dd)
