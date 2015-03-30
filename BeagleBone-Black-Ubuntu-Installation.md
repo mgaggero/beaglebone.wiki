@@ -19,7 +19,7 @@ Suppose that your microSD device is seen in your host computer as _/dev/sdb_, so
 
 ```
 sudo sfdisk --in-order --Linux --unit M /dev/sdb <<-__EOF__
-,60,0x0e,*
+1,60,0x0e,*
 ,,0x83
 __EOF__
 ```
@@ -30,22 +30,16 @@ sudo sfdisk -l -uM /dev/sdb
 ```
 and the output should look like close to this (for a 8GB SD card):
 ```
-Disk /dev/sdb: 1021 cylinders, 245 heads, 62 sectors/track
-Units = mebibytes of 1048576 bytes, blocks of 1024 bytes, counting from 0
+Disco /dev/sdb: 1021 cilindri, 245 testine, 62 settori/traccia
+Unità = mebibyte da 1048576 byte, blocchi da 1024 byte, contando da 0
 
    Device Boot Start   End    MiB    #blocks   Id  System
-/dev/sdb1   *     0+    59     60-     61439+   e  W95 FAT16 (LBA)
-/dev/sdb2        60   7579   7520    7700480   83  Linux
-/dev/sdb3         0      -      0          0    0  Empty
-/dev/sdb4         0      -      0          0    0  Empty
+/dev/sdb1   *     1     60     60      61440    e  W95 FAT16 (LBA)
+/dev/sdb2        61   7579   7519    7699456   83  Linux
+/dev/sdb3         0      -      0          0    0  Vuoto
+/dev/sdb4         0      -      0          0    0  Vuoto
 ```
 Another way to create the partitions is to use the more friendly **fdisk** or **cfdisk**; see [1](#armhf).
-
-Optionally, we can label the partitions:
-```
-sudo dosfslabel /dev/sdb1 BOOT
-sudo e2label /dev/sdb2 ROOT
-```
 
 Then, create the two filesystems:
 ```
@@ -53,6 +47,11 @@ sudo mkfs.vfat /dev/sdb1
 sudo mkfs.ext4 /dev/sdb2
 ```
 
+Optionally, we can label the partitions:
+```
+sudo dosfslabel /dev/sdb1 BOOT
+sudo e2label /dev/sdb2 ROOT
+```
 ### Filesystems population
 
 ```
