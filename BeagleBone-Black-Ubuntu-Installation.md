@@ -82,11 +82,10 @@ sudo umount /dev/sdb2
 
 sudo umount /dev/mapper/loop0p1
 sudo kpartx -d bone-ubuntu-14.04.2-console-armhf-2015-02-19-2gb.img
-
 ```
 
 ### References
-<a name='uboot_part'></a>[1][Beagleboard:U-boot partitioning layout 2.0](http://elinux.org/Beagleboard:U-boot_partitioning_layout_2.0#uEnv.txt_Boot_Partition_.2FuEnv.txt)
+<a name='uboot_part'></a>[1] [Beagleboard:U-boot partitioning layout 2.0](http://elinux.org/Beagleboard:U-boot_partitioning_layout_2.0#uEnv.txt_Boot_Partition_.2FuEnv.txt)
 
 <a name='armhf'></a>[2] [BeagleBone Black microSD Card Installation](http://www.armhf.com/boards/beaglebone-black/bbb-sd-install/)
 
