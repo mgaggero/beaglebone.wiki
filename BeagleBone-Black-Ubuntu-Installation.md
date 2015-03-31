@@ -13,10 +13,14 @@ wget https://rcn-ee.net/rootfs/2015-02-19/microsd/bone-ubuntu-14.04.2-console-ar
 ```
 
 ### Partitioning
-Suppose that your microSD device is seen in your host computer as _/dev/sdb_, so we will go to create two partitions in it:
+Suppose that your microSD device is seen in your host computer as _/dev/sdb_, so we will go to create two partitions in it. First of all, erase the MicroSD Boot Sector:
+```
+sudo dd if=/dev/zero of=/dev/sdb bs=1M count=10
+```
+then create two partitions [\[1\]](#uboot_part)[\[4\]](#bbb_boot_proc):
 * the **BOOT** partition, '_/dev/sdb1_', a FAT16 partition, bootable, of about 60 MB;
 * the **ROOT** partition, '_/dev/sdb2_', a Linux Ext4 partition, as big as possible.
-
+with the commands
 ```
 sudo sfdisk --in-order --Linux --unit M /dev/sdb <<-__EOF__
 1,60,0x0e,*
@@ -39,7 +43,7 @@ Unità = mebibyte da 1048576 byte, blocchi da 1024 byte, contando da 0
 /dev/sdb3         0      -      0          0    0  Vuoto
 /dev/sdb4         0      -      0          0    0  Vuoto
 ```
-Another way to create the partitions is to use the more friendly **fdisk** or **cfdisk**; see [1](#armhf).
+Another way to create the partitions is to use the more friendly **fdisk** or **cfdisk**; see [\[2\]](#armhf).
 
 Then, create the two filesystems:
 ```
@@ -59,25 +63,33 @@ sudo mount /dev/sdb1 boot/
 sudo mount /dev/sdb2 root/
 ```
 
+Uncompress and _loop mount_ the image file [\[3\]](#dd_mount)
 ```
 unxz bone-ubuntu-14.04.2-console-armhf-2015-02-19-2gb.img.xz
 sudo kpartx -a bone-ubuntu-14.04.2-console-armhf-2015-02-19-2gb.img
 sudo mount -o ro /dev/mapper/loop0p1 mnt/
+```
 
-sudo rsync --exclude boot/ -avz mnt/ root/
-sudo rsync -avz mnt/boot/ boot/
-sudo mkdir root/boot
+copy the root filesystem and the boot loaders MLO and UBoot:
+```
+sudo rsync -avz mnt/ root/
+sudo cp mnt/opt/backup/uboot/MLO boot/
+sudo cp mnt/opt/backup/uboot/u-boot.img boot/
+sudo cp mnt/boot/uEnv.txt boot/
 
 sudo umount /dev/sdb1
 sudo umount /dev/sdb2
-
-sudo dd if=mnt/opt/backup/uboot/MLO of=/dev/sdb count=1 seek=1 conv=notrunc bs=128k
-sudo dd if=mnt/opt/backup/uboot/u-boot.img of=/dev/sdb count=2 seek=1 conv=notrunc bs=384k
 
 sudo umount /dev/mapper/loop0p1
 sudo kpartx -d bone-ubuntu-14.04.2-console-armhf-2015-02-19-2gb.img
 
 ```
-<a name='armhf'></a>[1] [BeagleBone Black microSD Card Installation](http://www.armhf.com/boards/beaglebone-black/bbb-sd-install/)
 
-<a name='dd_mount'></a>[2] [Mount sd-card image (created using dd)](http://askubuntu.com/questions/445979/mount-sd-card-image-created-using-dd)
+### References
+<a name='uboot_part'></a>[1][Beagleboard:U-boot partitioning layout 2.0](http://elinux.org/Beagleboard:U-boot_partitioning_layout_2.0#uEnv.txt_Boot_Partition_.2FuEnv.txt)
+
+<a name='armhf'></a>[2] [BeagleBone Black microSD Card Installation](http://www.armhf.com/boards/beaglebone-black/bbb-sd-install/)
+
+<a name='dd_mount'></a>[3] [Mount sd-card image (created using dd)](http://askubuntu.com/questions/445979/mount-sd-card-image-created-using-dd)
+
+<a name='bbb_boot_proc'></a>[4] [Beaglebone Black (BBB) Boot Process](http://dumb-looks-free.blogspot.it/2014/05/beaglebone-black-bbb-boot-process.html)
