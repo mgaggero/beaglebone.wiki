@@ -1,4 +1,4 @@
-## BeagleBone Black Ubuntu Installation
+## BeagleBone Black SD Ubuntu Installation
 
 ### Preparation
 ```
