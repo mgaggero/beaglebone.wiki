@@ -1,3 +1,4 @@
 Welcome to the beaglebone wiki!
 
-[BeagleBone Black Ubuntu Installation](BeagleBone-Black-Ubuntu-Installation)
+[BBB Ubuntu SD Installation](BBB-Ubuntu-SD-Installation)
+[BBB Boot Loader eMMC Installation](BBB-Boot-Loader-eMMC-Installation)
