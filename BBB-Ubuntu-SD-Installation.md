@@ -85,10 +85,7 @@ sudo kpartx -d bone-ubuntu-14.04.2-console-armhf-2015-02-19-2gb.img
 ```
 
 ### References
-<a name='uboot_part'></a>[1] [Beagleboard:U-boot partitioning layout 2.0](http://elinux.org/Beagleboard:U-boot_partitioning_layout_2.0#uEnv.txt_Boot_Partition_.2FuEnv.txt)
-
-<a name='armhf'></a>[2] [BeagleBone Black microSD Card Installation](http://www.armhf.com/boards/beaglebone-black/bbb-sd-install/)
-
-<a name='dd_mount'></a>[3] [Mount sd-card image (created using dd)](http://askubuntu.com/questions/445979/mount-sd-card-image-created-using-dd)
-
-<a name='bbb_boot_proc'></a>[4] [Beaglebone Black (BBB) Boot Process](http://dumb-looks-free.blogspot.it/2014/05/beaglebone-black-bbb-boot-process.html)
+<a name='uboot_part'></a>[1] [Beagleboard:U-boot partitioning layout 2.0](http://elinux.org/Beagleboard:U-boot_partitioning_layout_2.0#uEnv.txt_Boot_Partition_.2FuEnv.txt)  
+<a name='armhf'></a>[2] [BeagleBone Black microSD Card Installation](http://www.armhf.com/boards/beaglebone-black/bbb-sd-install/)  
+<a name='dd_mount'></a>[3] [Mount sd-card image (created using dd)](http://askubuntu.com/questions/445979/mount-sd-card-image-created-using-dd)  
+<a name='bbb_boot_proc'></a>[4] [Beaglebone Black (BBB) Boot Process](http://dumb-looks-free.blogspot.it/2014/05/beaglebone-black-bbb-boot-process.html)  
