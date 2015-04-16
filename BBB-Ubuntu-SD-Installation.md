@@ -23,7 +23,7 @@ then create two partitions [\[1\]](#uboot_part)[\[4\]](#bbb_boot_proc):
 with the commands
 ```
 sudo sfdisk --in-order --Linux --unit M /dev/sdb <<-__EOF__
-1,60,0x0e,*
+,100,0x0e,*
 ,,0x83
 __EOF__
 ```
