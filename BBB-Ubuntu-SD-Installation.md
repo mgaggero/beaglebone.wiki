@@ -34,14 +34,14 @@ sudo sfdisk -l -uM /dev/sdb
 ```
 and the output should look like close to this (for a 8GB SD card):
 ```
-Disco /dev/sdb: 1021 cilindri, 245 testine, 62 settori/traccia
-Unità = mebibyte da 1048576 byte, blocchi da 1024 byte, contando da 0
+Disk /dev/sdb: 1021 cylinders, 245 heads, 62 sectors/track
+Units = mebibytes of 1048576 bytes, blocks of 1024 bytes, counting from 0
 
    Device Boot Start   End    MiB    #blocks   Id  System
-/dev/sdb1   *     1     60     60      61440    e  W95 FAT16 (LBA)
-/dev/sdb2        61   7579   7519    7699456   83  Linux
-/dev/sdb3         0      -      0          0    0  Vuoto
-/dev/sdb4         0      -      0          0    0  Vuoto
+/dev/sdb1   *     0+    99    100-    102399+   e  W95 FAT16 (LBA)
+/dev/sdb2       100   7579   7480    7659520   83  Linux
+/dev/sdb3         0      -      0          0    0  Empty
+/dev/sdb4         0      -      0          0    0  Empty
 ```
 Another way to create the partitions is to use the more friendly **fdisk** or **cfdisk**; see [\[2\]](#armhf).
 
