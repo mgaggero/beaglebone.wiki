@@ -59,8 +59,8 @@ sudo e2label /dev/sdb2 ROOT
 ### Filesystems population
 
 ```
-sudo mount /dev/sdb1 boot/
-sudo mount /dev/sdb2 root/
+sudo mount /dev/sdb1 bootfs/
+sudo mount /dev/sdb2 rootfs/
 ```
 
 Uncompress and _loop mount_ the image file [\[3\]](#dd_mount)
@@ -72,10 +72,10 @@ sudo mount -o ro /dev/mapper/loop0p1 mnt/
 
 copy the root filesystem and the boot loaders MLO and UBoot:
 ```
-sudo rsync -avz mnt/ root/
-sudo cp mnt/opt/backup/uboot/MLO boot/
-sudo cp mnt/opt/backup/uboot/u-boot.img boot/
-sudo cp mnt/boot/uEnv.txt boot/
+sudo rsync -avz mnt/ rootfs/
+sudo cp mnt/opt/backup/uboot/MLO bootfs/
+sudo cp mnt/opt/backup/uboot/u-boot.img bootfs/
+sudo cp mnt/boot/uEnv.txt bootfs/
 
 sudo umount /dev/sdb1
 sudo umount /dev/sdb2
