@@ -5,9 +5,10 @@ Requirements:
 * a host PC with Internet connection and one of Linux, MacOS X or Windows operating system.
 
 Optional:
-* a microSD o SD USB card reader, if the host PC doesn't have one.
+* a microSD/SD USB card reader, if the host PC doesn't have one.
 
-## Getting the image
+## Getting the Ubuntu image
+
 
 
 ## SD Installation using a Linux Host
