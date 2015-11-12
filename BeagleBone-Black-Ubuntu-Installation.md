@@ -1,3 +1,15 @@
+Requirements:
+* a BeagleBone Black single board computer;
+* a 5V power adapter for BeagleBone Black;
+* a microSD card of at least 4GB with a microSD-SD card adapter;
+* a host PC with Internet connection and one of Linux, MacOS X or Windows operating system.
+
+Optional:
+* a microSD o SD USB card reader, if the host PC doesn't have one.
+
+## Getting the image
+
+
 ## SD Installation using a Linux Host
 
 ## SD Installation using a MacOS X Host
