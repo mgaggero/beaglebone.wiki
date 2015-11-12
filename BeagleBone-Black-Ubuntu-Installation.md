@@ -6,6 +6,10 @@ Requirements:
 
 Optional:
 * a microSD/SD USB card reader, if the host PC doesn't have one.
+
+![Image](https://github.com/mgaggero/beaglebone/wiki/pictures/microsd_sd_adapter.jpg)
+
+
 ![Image](https://github.com/mgaggero/beaglebone/wiki/pictures/beaglebone_empty.jpg)
 
 ## Getting the Ubuntu image
